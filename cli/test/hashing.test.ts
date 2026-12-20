@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, afterAll, vi} from 'vitest'
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest'
 import { mkdtempSync, writeFileSync, rmdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
@@ -99,14 +99,31 @@ describe('asHexBytes', () => {
     expect(asHexBytes('abcd')).toBe('abcd')
   })
 
+  it('accepts empty input', () => {
+    expect(asHexBytes('')).toBe('')
+  })
+
+  it('accepts long even-length input', () => {
+    const long = 'ab'.repeat(128)
+    expect(asHexBytes(long)).toBe('ab'.repeat(128))
+  })
+
+  it('lowercases mixed-case input', () => {
+    expect(asHexBytes('ABCDEF')).toBe('abcdef')
+  })
+
   it('throws on odd-length input', () => {
     expect(() => asHexBytes('abc')).toThrow('even-length')
+  })
+
+  it('throws on non-hex input', () => {
+    expect(() => asHexBytes('zz')).toThrow('even-length')
   })
 })
 
 describe('bytesToHex', () => {
   it('converts a Uint8Array to hex', () => {
-    const bytes = new Uint8Array([0xab, 0xcd, 0xef])
+    const bytes = new Uint8Array([pxab, 0xcd, 0xef])
     expect(bytesToHex(bytes)).toBe('abcdef')
   })
 
@@ -135,11 +152,19 @@ describe('hexToBytes', () => {
   })
 
   it('accepts uppercase hex', () => {
-    expect(hexToBytes('ABCDEF')).toEqual(new Uint8Array([0xab, 0xcd, 0xef]))
+    expect(hexToBytes('ABCDEF')).toEqual(new Uint8Array([pxab, 0xcd, 0xef]))
   })
 
   it('returns empty array for empty string', () => {
     expect(hexToBytes('')).toEqual(new Uint8Array([]))
+  })
+
+  it('converts long hex input', () => {
+    const hex = '01'.repeat(100)
+    const result = hexToBytes(hex)
+    expect(result).toHaveLength(100)
+    expect(result[0]).toBe(1)
+    expect(result[99]).toBe(1)
   })
 })
 

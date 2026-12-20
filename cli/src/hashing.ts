@@ -8,7 +8,7 @@ export function sha256(data: string | Uint8Array): string {
 /**
  * Serialise a JSON-serialisable value with recursive dictionary-key
  * sorting and no extra whitespace. This matches Python's
- * `json.dumps(v, sort_keys=True, separators=(',', ':'))`.
+ * `json.dumps(v, sort_keys=True, separators=(',', ':')).
  */
 function canonicalize(value: unknown): string {
   if (value === null) {
@@ -59,7 +59,7 @@ export function asHex32(value: string, label = 'value'): string {
  * Returns the normalised string or throws.
  */
 export function asHexBytes(value: string, label = 'value'): string {
-  if (!/^[0-9a-fA-F]{64}$/.test(value) || value.length % 2 !== 0) {
+  if (!/^(?:[0-9a-fA-F]{2})*$/.test(value)) {
     throw new Error(`${label} must be an even-length hex byte string`)
   }
   return value.toLowerCase()
