@@ -24,6 +24,7 @@ export {
   getProofHistoryAt,
   getProofHistoryCount,
   getOpenDisputeCount,
+  getRegistrationPause,
   registerProofOnStellar,
   buildRegisterProofOperation,
   verifyProof,
