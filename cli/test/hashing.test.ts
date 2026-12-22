@@ -123,7 +123,7 @@ describe('asHexBytes', () => {
 
 describe('bytesToHex', () => {
   it('converts a Uint8Array to hex', () => {
-    const bytes = new Uint8Array([pxab, 0xcd, 0xef])
+    const bytes = new Uint8Array([0xab, 0xcd, 0xef])
     expect(bytesToHex(bytes)).toBe('abcdef')
   })
 
@@ -135,7 +135,7 @@ describe('bytesToHex', () => {
 describe('hexToBytes', () => {
   it('converts hex to Uint8Array', () => {
     const result = hexToBytes('abcdef')
-    expect(result).toEqual(new Uint8Array([pxab, 0xcd, 0xef]))
+    expect(result).toEqual(new Uint8Array([0xab, 0xcd, 0xef]))
   })
 
   it('round-trips with bytesToHex', () => {
@@ -152,7 +152,7 @@ describe('hexToBytes', () => {
   })
 
   it('accepts uppercase hex', () => {
-    expect(hexToBytes('ABCDEF')).toEqual(new Uint8Array([pxab, 0xcd, 0xef]))
+    expect(hexToBytes('ABCDEF')).toEqual(new Uint8Array([0xab, 0xcd, 0xef]))
   })
 
   it('returns empty array for empty string', () => {
